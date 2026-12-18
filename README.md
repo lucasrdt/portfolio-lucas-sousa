@@ -36,8 +36,8 @@ O comando regenera todas as páginas, o CSS, o JS, o sitemap e as prévias, e te
 
 ## Publicação
 
-Qualquer hospedagem de site estático (Vercel, Netlify, Cloudflare Pages, GitHub Pages) servindo a raiz desta pasta.
-A pasta `_build/` não é usada pelo site no ar.
+No ar em https://lucassousa.dev, pela Cloudflare (Workers com arquivos estáticos): cada push na `main` publica de novo.
+`wrangler.jsonc` define o deploy, e `.assetsignore` deixa `_build/` e os arquivos do repositório fora do site.
 
 ## Tecnologias
 

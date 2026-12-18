@@ -1,0 +1,7 @@
+# Arquivos do repositório que não vão para o site publicado
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+_build
+README.md

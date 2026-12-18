@@ -545,6 +545,7 @@ def depos(p):
 NAV = [('projetos', 'Projetos'), ('servicos', 'Serviços'), ('processo', 'Como trabalho'), ('perguntas', 'Perguntas')]
 
 def head(title, desc, path='', og='assets/og-image.png'):
+    path = path.removesuffix('.html')   # a Cloudflare serve /case-x e redireciona /case-x.html para lá: a URL oficial vai sem .html
     return f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -1116,7 +1117,7 @@ def seo_files(names):
     # sitemap.xml com as 3 versões de cada página ligadas por hreflang
     def loc(lang, name):
         pre = '' if lang == 'pt' else lang + '/'
-        return f'{SITE_URL}/{pre}{"" if name == "index.html" else name}'
+        return f'{SITE_URL}/{pre}{"" if name == "index.html" else name.removesuffix(".html")}'
     urls = []
     for name in names:
         alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{hl}" href="{loc(l, name)}"/>' for l, hl in (('pt', 'pt-BR'), ('en', 'en'), ('es', 'es')))
